@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block main %}
+<h1>Add/Update Cost from {{ school.name }} (id={{ id }})</h1>
+<form method="POST">
+  {{ form.hidden_tag() }}
+  <p>{{ form.from_school_id.label }}<br>{{ form.from_school_id(value=id) }}</p>
+  <p>{{ form.to_school_id.label }}<br>{{ form.to_school_id() }}</p>
+  <p>{{ form.cost.label }}<br>{{ form.cost() }}</p>
+  <p>{{ form.submit(class_="button") }}</p>
+</form>
+<p><a href="{{ url_for('list_schools') }}">Back</a></p>
+{% endblock %}

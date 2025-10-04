@@ -1,0 +1,45 @@
+@startuml use_case
+left to right direction
+actor User as u
+
+rectangle "Schools Web Application" {
+  usecase "Sign Up" as UC1
+  usecase "Login" as UC2
+  usecase "Sign Out" as UC3
+  usecase "List Schools" as UC4
+  usecase "Create School" as UC5
+  usecase "Update School" as UC6
+  usecase "Delete School" as UC7
+  usecase "Set Transportation Cost" as UC8
+  usecase "View Shortest Routes" as UC9
+}
+
+u --> UC1
+u --> UC2
+u --> UC3
+u --> UC4
+u --> UC5
+u --> UC6
+u --> UC7
+u --> UC8
+u --> UC9
+
+UC8 --> UC9 : <<extends>>
+
+note right of UC1
+Allows a new user to register 
+with ID, name, about, and password.
+end note
+
+note right of UC4
+Displays all schools with 
+type, address, and status.
+end note
+
+note bottom of UC9
+Calculates and displays the 
+shortest transfer routes 
+between schools using Dijkstra.
+end note
+
+@enduml

@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block main %}
+<h1>Shortest distances from {{ source }}:</h1>
+
+<pre>{{ dist }}</pre>
+
+<pre>
+{% set have_routes = routes is defined %}
+{% for dest, _ in dist|dictsort %}
+spf to {{ dest }}: 
+{% if have_routes %}
+{{ routes.get(dest, []) }}
+{% else %}
+{{ (path.get(dest, []) + [dest]) if path is defined else [] }}
+{% endif %}
+{% endfor %}
+</pre>
+
+<p><a href="{{ url_for('list_schools') }}">Back</a></p>
+{% endblock %}

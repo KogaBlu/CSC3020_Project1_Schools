@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block main %}
+<h1>Schools</h1>
+<table>
+  <tr>
+    <th>Id</th><th>Name</th><th>Address</th><th>Type</th><th>Status</th><th>Actions</th>
+  </tr>
+  {% for s in schools %}
+  <tr class="{{ 'even_row' if loop.index % 2 == 0 else 'odd_row' }}">
+    <td><a href="{{ url_for('school_routes', id=s.id) }}">{{ s.id }}</a></td>
+    <td>{{ s.name }}</td>
+    <td>{{ s.address or '' }}</td>
+    <td>{{ type_r.get(s._type, '') }}</td>
+    <td>{{ status_r.get(s.status, '') }}</td>
+    <td>
+      <a href="{{ url_for('update_school', id=s.id) }}">edit</a>
+      &nbsp;
+      <a href="{{ url_for('delete_school', id=s.id) }}">delete</a>
+      &nbsp;
+      <a href="{{ url_for('school_transportation_cost', id=s.id) }}">cost</a>
+      &nbsp;
+      <a href="{{ url_for('school_routes', id=s.id) }}">routes</a>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+<p>
+  <a class="button" href="{{ url_for('create_school') }}">Create School</a>
+  &nbsp;
+  <a class="button" href="{{ url_for('signout') }}">Sign Out</a>
+</p>
+{% endblock %}

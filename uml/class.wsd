@@ -1,0 +1,53 @@
+@startuml class
+left to right direction
+
+' ==========================
+'   CLASS DEFINITIONS
+' ==========================
+class User {
+  +id : String
+  +name : String
+  +about : String
+  +passwd : Binary
+}
+
+class School {
+  +id : Integer
+  +name : String
+  +address : String
+  +_type : Integer
+  +status : Integer
+  +__str__() : String
+}
+
+class TransportationCost {
+  +from_school_id : Integer
+  +to_school_id : Integer
+  +cost : Integer
+  +__str__() : String
+}
+
+' ==========================
+'   RELATIONSHIPS
+' ==========================
+User "1" - "0..*" School : manages >
+School "1" - "0..*" TransportationCost : has >
+TransportationCost "1" --> "1" School : from_school
+TransportationCost "1" --> "1" School : to_school
+
+note right of User
+Represents an authenticated 
+system user (admin/superintendent).
+end note
+
+note right of School
+Stores details about each 
+school (name, address, type, status).
+end note
+
+note right of TransportationCost
+Represents the cost of transferring 
+resources between two schools.
+end note
+
+@enduml
